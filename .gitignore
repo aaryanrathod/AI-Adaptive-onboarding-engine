@@ -1,23 +1,54 @@
-# Python
+# 🔐 Environment variables
+.env
+.env.*
+*.env
+
+# 🐍 Python cache
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.venv/
+*.py[cod]
+*$py.class
+
+# 📦 Virtual environments
 venv/
+env/
+ENV/
+.venv/
 
-# Backend runtime artifacts
-backend/uploads/*
-!backend/uploads/.gitkeep
+# 📄 Logs
+*.log
 
-# Node
-frontend/node_modules/
-frontend/dist/
+# 🧪 Testing / coverage
+.coverage
+htmlcov/
+.pytest_cache/
 
-# Editor and OS
+# 🧠 IDE files
 .vscode/
+.idea/
+*.swp
+*.swo
+
+# 📁 OS files
 .DS_Store
 Thumbs.db
 
-# Secrets
-.env
+# 📦 Build / dist
+build/
+dist/
+*.egg-info/
+
+# 📂 Temporary files (important for your app)
+temp_*.pdf
+
+# 📄 Uploaded / test PDFs (optional)
+*.pdf
+
+# 🔑 API keys / secrets
+secrets.json
+credentials.json
+
+# ⚡ Uvicorn / FastAPI
+*.pid
+
+# 🐳 Docker (if you add later)
+*.tar
