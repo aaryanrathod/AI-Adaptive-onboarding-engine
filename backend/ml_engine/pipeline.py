@@ -88,6 +88,17 @@ def run_pipeline(resume_path: str, jd_path: str, job_store, job_id: str) -> None
 
         result = generate_pathway(gap_list, candidate_name, target_role)
 
+        mapped_gaps = []
+        for g in gap_list:
+            mapped_gaps.append({
+                "skill": g.get("skill"),
+                "have": g.get("have_level"),
+                "need": g.get("need_level"),
+                "gap": g.get("gap"),
+                "priority": g.get("priority")
+            })
+        result["skill_gaps"] = mapped_gaps
+
         job_store.update_status(job_id, "processing", 75)
 
         # ── Step 4: Finalise ────────────────────────────────────────
