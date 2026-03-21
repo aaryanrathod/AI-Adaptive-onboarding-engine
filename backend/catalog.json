@@ -278,5 +278,175 @@
     "level": "intermediate",
     "duration_hours": 6,
     "prerequisites": ["DA-101"]
+  },
+
+  {"_comment": "── Web Development domain ──────────────────────────────"},
+  {
+    "id": "WD-101",
+    "title": "HTML, CSS and JavaScript Fundamentals",
+    "skills_covered": ["HTML", "CSS", "JavaScript", "Web Development", "DOM Manipulation"],
+    "level": "beginner",
+    "duration_hours": 8,
+    "prerequisites": []
+  },
+  {
+    "id": "WD-201",
+    "title": "React and Modern Frontend Development",
+    "skills_covered": ["React", "JavaScript", "Frontend Development", "Component Design", "State Management"],
+    "level": "intermediate",
+    "duration_hours": 10,
+    "prerequisites": ["WD-101"]
+  },
+  {
+    "id": "WD-301",
+    "title": "Advanced React and Performance Optimization",
+    "skills_covered": ["React", "Frontend Development", "Performance Optimization", "Testing"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["WD-201"]
+  },
+  {
+    "id": "WD-401",
+    "title": "TypeScript for Professional Development",
+    "skills_covered": ["TypeScript", "JavaScript", "Type Systems", "Static Typing"],
+    "level": "intermediate",
+    "duration_hours": 5,
+    "prerequisites": ["WD-101"]
+  },
+  {
+    "id": "BE-101",
+    "title": "Node.js and REST API Development",
+    "skills_covered": ["Node.js", "REST APIs", "Express", "Backend Development", "API Design"],
+    "level": "intermediate",
+    "duration_hours": 8,
+    "prerequisites": ["WD-101"]
+  },
+  {
+    "id": "BE-201",
+    "title": "Advanced Backend and Microservices",
+    "skills_covered": ["Node.js", "Microservices", "REST APIs", "GraphQL", "Backend Development"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["BE-101"]
+  },
+  {
+    "id": "WD-CSS-201",
+    "title": "Advanced CSS and UI Design Systems",
+    "skills_covered": ["CSS", "Responsive Design", "Design Systems", "Accessibility", "Tailwind CSS"],
+    "level": "intermediate",
+    "duration_hours": 5,
+    "prerequisites": ["WD-101"]
+  },
+  {
+    "id": "FS-301",
+    "title": "Full Stack Development with Next.js",
+    "skills_covered": ["Next.js", "React", "Node.js", "Full Stack Development", "Server Side Rendering"],
+    "level": "advanced",
+    "duration_hours": 10,
+    "prerequisites": ["WD-201", "BE-101"]
+  },
+
+  {"_comment": "── Mobile Development domain ────────────────────────────"},
+  {
+    "id": "MOB-101",
+    "title": "React Native Fundamentals",
+    "skills_covered": ["React Native", "Mobile Development", "JavaScript", "Cross Platform"],
+    "level": "intermediate",
+    "duration_hours": 8,
+    "prerequisites": ["WD-201"]
+  },
+  {
+    "id": "MOB-201",
+    "title": "Advanced React Native and App Publishing",
+    "skills_covered": ["React Native", "Mobile Development", "App Store", "Performance"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["MOB-101"]
+  },
+
+  {"_comment": "── QA and Testing domain ───────────────────────────────"},
+  {
+    "id": "QA-101",
+    "title": "Software Testing Fundamentals",
+    "skills_covered": ["Software Testing", "Manual Testing", "Test Cases", "QA"],
+    "level": "beginner",
+    "duration_hours": 4,
+    "prerequisites": []
+  },
+  {
+    "id": "QA-201",
+    "title": "Automated Testing with Jest and Cypress",
+    "skills_covered": ["Automated Testing", "Jest", "Cypress", "End to End Testing", "Unit Testing"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["QA-101", "WD-101"]
+  },
+  {
+    "id": "QA-301",
+    "title": "Performance and Load Testing",
+    "skills_covered": ["Performance Testing", "Load Testing", "k6", "QA"],
+    "level": "advanced",
+    "duration_hours": 5,
+    "prerequisites": ["QA-201"]
+  },
+
+  {"_comment": "── DevOps / Infrastructure domain ──────────────────────"},
+  {
+    "id": "DO-101",
+    "title": "Linux and Shell Scripting Fundamentals",
+    "skills_covered": ["Linux", "Shell Scripting", "Bash", "Command Line"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": []
+  },
+  {
+    "id": "DO-201",
+    "title": "Infrastructure as Code with Terraform",
+    "skills_covered": ["Terraform", "Infrastructure as Code", "Cloud Infrastructure", "DevOps"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["DO-101", "DK-101"]
+  },
+  {
+    "id": "DO-301",
+    "title": "Site Reliability Engineering",
+    "skills_covered": ["SRE", "Monitoring and Observability", "Incident Management", "DevOps"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["K8-201", "DO-201"]
+  },
+  {
+    "id": "GIT-101",
+    "title": "Git and Version Control",
+    "skills_covered": ["Git", "Version Control", "Collaboration", "Branching"],
+    "level": "beginner",
+    "duration_hours": 3,
+    "prerequisites": []
+  },
+
+  {"_comment": "── Product Management domain ────────────────────────────"},
+  {
+    "id": "PROD-101",
+    "title": "Product Management Foundations",
+    "skills_covered": ["Product Management", "Product Strategy", "Roadmapping", "User Research"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": []
+  },
+  {
+    "id": "PROD-201",
+    "title": "Agile Product Development",
+    "skills_covered": ["Agile", "Scrum", "Product Management", "Sprint Planning", "Backlog Management"],
+    "level": "intermediate",
+    "duration_hours": 5,
+    "prerequisites": ["PROD-101"]
+  },
+  {
+    "id": "PROD-301",
+    "title": "Data-Driven Product Decision Making",
+    "skills_covered": ["Product Analytics", "A/B Testing", "Product Strategy", "User Research"],
+    "level": "advanced",
+    "duration_hours": 6,
+    "prerequisites": ["PROD-201", "DA-101"]
   }
 ]
