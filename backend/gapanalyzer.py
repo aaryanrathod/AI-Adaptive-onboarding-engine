@@ -67,14 +67,22 @@ class GapAnalyzer:
             self._validate_pdf(resume_path)
             self._validate_pdf(jd_path)
 
-            resume_data = self.parser.extract_resume(resume_path)
             job_data = self.parser.extract_job(jd_path)
+            if not job_data:
+                raise RuntimeError("Failed to extract job data")
 
-            if not resume_data or not job_data:
-                raise RuntimeError("Failed to extract data from PDFs")
+            job_skills = list(job_data.get("skills", {}).keys())
+
+            resume_data = self.parser.extract_resume(resume_path, focus_skills=job_skills)
+            if not resume_data:
+                raise RuntimeError("Failed to extract resume data")
 
             gap = self._compute_gap(resume_data, job_data)
-            return json.dumps(gap, indent=4)
+            return json.dumps({
+                "candidate_name": resume_data.get("name", "Candidate"),
+                "target_role": job_data.get("role", "Target Role"),
+                "gaps": gap
+            }, indent=4)
 
         except Exception as e:
             logger.error(f"Error: {e}")

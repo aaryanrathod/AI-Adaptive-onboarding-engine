@@ -49,11 +49,20 @@ def run_pipeline(resume_path: str, jd_path: str, job_store, job_id: str) -> None
 
         gap_analyzer = GapAnalyzer()
         gap_json_str = gap_analyzer.analyze(resume_path, jd_path)  # returns JSON string
-        gap_list = json.loads(gap_json_str)
+        gap_data = json.loads(gap_json_str)
 
         # Handle the case where GapAnalyzer returns an error dictionary instead of a list
-        if isinstance(gap_list, dict) and gap_list.get("status") == "error":
-            raise RuntimeError(f"Analysis failed: {gap_list.get('message')}")
+        if isinstance(gap_data, dict) and gap_data.get("status") == "error":
+            raise RuntimeError(f"Analysis failed: {gap_data.get('message')}")
+
+        if isinstance(gap_data, dict) and "gaps" in gap_data:
+            gap_list = gap_data["gaps"]
+            candidate_name = gap_data.get("candidate_name") or "Candidate"
+            target_role = gap_data.get("target_role") or "Target Role"
+        else:
+            gap_list = gap_data if isinstance(gap_data, list) else []
+            candidate_name = "Candidate"
+            target_role = "Target Role"
 
         job_store.update_status(job_id, "processing", 25)
 
@@ -66,25 +75,6 @@ def run_pipeline(resume_path: str, jd_path: str, job_store, job_id: str) -> None
 
         # ── Step 3: Roadmap generation ──────────────────────────────
         job_store.update_status(job_id, "processing", 60)
-
-        # Extract candidate_name — Parser returns {"skills": {...}},
-        # it does not include a name field, so default to "Candidate".
-        candidate_name = "Candidate"
-        try:
-            resume_data = Parser().extract_resume(resume_path)
-            if resume_data and isinstance(resume_data, dict):
-                candidate_name = resume_data.get("name", "Candidate") or "Candidate"
-        except Exception:
-            pass
-
-        # Extract target_role — similarly defaults to "Target Role".
-        target_role = "Target Role"
-        try:
-            jd_data = Parser().extract_job(jd_path)
-            if jd_data and isinstance(jd_data, dict):
-                target_role = jd_data.get("role", "Target Role") or "Target Role"
-        except Exception:
-            pass
 
         result = generate_pathway(gap_list, candidate_name, target_role)
 
