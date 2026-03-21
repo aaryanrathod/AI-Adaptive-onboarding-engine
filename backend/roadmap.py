@@ -1,4 +1,4 @@
-# ============================================================
+    # ============================================================
 # pathway_engine.py — Roadmap Generator
 # ============================================================
 # Author: ML Team (Pathway module)
@@ -37,7 +37,7 @@ import networkx as nx
 # The engine reloads automatically on next run.
 # ─────────────────────────────────────────────
 
-def _load_skill_graph(path: str = "./skill-graph.json") -> nx.DiGraph:
+def _load_skill_graph(path: str = "skill-graph.json") -> nx.DiGraph:
     """
     Loads the directed skill prerequisite graph from a JSON file.
 
@@ -110,6 +110,9 @@ def _load_catalog(path: str = "catalog.json") -> list:
 
     if not isinstance(catalog, list) or len(catalog) == 0:
         raise ValueError(f"catalog.json must be a non-empty JSON array of course objects.")
+
+    # Strip comment entries (used as section dividers in the JSON file)
+    catalog = [c for c in catalog if "_comment" not in c]
 
     # Validate every course has required fields
     required = {"id", "title", "skills_covered", "level", "duration_hours"}
@@ -241,33 +244,86 @@ def find_best_course(skill: str, target_level: str, catalog: list) -> dict | Non
     """
     Finds the best matching course for a skill at a given level.
 
-    Scoring: skill match (70%) + level match (30%).
-    Skill match uses difflib fuzzy matching — handles minor name
-    differences like 'Scikit-learn' vs 'Scikit-Learn'.
+    Strategy:
+      - Primary: fuzzy character ratio (difflib) ≥ 0.6
+      - Gate: word overlap (Jaccard) ≥ 0.2  — prevents false positives
+              where a shared single word inflates the ratio
+              e.g. 'Quantum Computing' vs 'Distributed Computing':
+                   ratio=0.63 but overlap=0.33 — PASSES gate (shares 'Computing')
+              This is still a false positive so we need both conditions:
+              ratio ≥ 0.6 AND at least one full word must match
+      - Fallback: relaxed ratio ≥ 0.5 with tighter overlap ≥ 0.3
 
     Args:
         skill:        skill name from gap list
-        target_level: desired course level
+        target_level: desired course level (beginner/intermediate/advanced)
         catalog:      full course catalog list
 
     Returns:
         Best matching course dict, or None if no match found.
     """
+    return (
+        _find_course(skill, target_level, catalog, ratio_threshold=0.6,  overlap_threshold=0.35) or
+        _find_course(skill, target_level, catalog, ratio_threshold=0.5,  overlap_threshold=0.45)
+    )
+
+
+def _word_overlap(a: str, b: str) -> float:
+    """Jaccard similarity of word sets. Penalises single-word false matches."""
+    words_a = set(a.lower().split())
+    words_b = set(b.lower().split())
+    if not words_a or not words_b:
+        return 0.0
+    return len(words_a & words_b) / len(words_a | words_b)
+
+
+def _find_course(
+    skill: str,
+    target_level: str,
+    catalog: list,
+    ratio_threshold: float,
+    overlap_threshold: float
+) -> dict | None:
+    """
+    Single-pass course search. A course must clear BOTH the fuzzy ratio
+    threshold AND the word overlap threshold to be considered relevant.
+    This two-gate approach prevents false positives caused by shared
+    suffixes (e.g. 'Computing', 'Management', 'Testing').
+
+    Args:
+        skill:             skill name to match
+        target_level:      desired course level
+        catalog:           full course catalog
+        ratio_threshold:   minimum difflib ratio
+        overlap_threshold: minimum Jaccard word overlap
+
+    Returns:
+        Best matching course dict, or None.
+    """
     best_match = None
     best_score = 0.0
 
     for course in catalog:
-        # Fuzzy match against every skill the course covers
-        skill_match_score = max(
-            difflib.SequenceMatcher(None, skill.lower(), s.lower()).ratio()
-            for s in course["skills_covered"]
-        )
-
-        # Threshold — below 0.6 is too weak to be relevant
-        if skill_match_score < 0.6:
+        if "_comment" in course:
             continue
 
-        # Level scoring
+        best_skill_score = 0.0
+
+        for s in course["skills_covered"]:
+            ratio   = difflib.SequenceMatcher(None, skill.lower(), s.lower()).ratio()
+            overlap = _word_overlap(skill, s)
+
+            # Both gates must pass
+            if ratio < ratio_threshold or overlap < overlap_threshold:
+                continue
+
+            combined = (ratio * 0.65) + (overlap * 0.35)
+            if combined > best_skill_score:
+                best_skill_score = combined
+
+        if best_skill_score == 0.0:
+            continue
+
         if course["level"] == target_level:
             level_score = 1.0
         elif is_adjacent_level(course["level"], target_level):
@@ -275,7 +331,7 @@ def find_best_course(skill: str, target_level: str, catalog: list) -> dict | Non
         else:
             level_score = 0.0
 
-        total_score = (skill_match_score * 0.7) + (level_score * 0.3)
+        total_score = (best_skill_score * 0.7) + (level_score * 0.3)
 
         if total_score > best_score:
             best_score = total_score
@@ -349,7 +405,9 @@ def compute_hours_saved(pathway: list, catalog: list) -> dict:
     Returns:
         Dict with total_catalog_hours, assigned_hours, hours_saved.
     """
-    total_catalog_hours = sum(c["duration_hours"] for c in catalog)
+    # Skip comment entries that may appear in the catalog JSON
+    real_courses        = [c for c in catalog if "_comment" not in c]
+    total_catalog_hours = sum(c["duration_hours"] for c in real_courses)
     assigned_hours      = sum(m["duration_hours"] for m in pathway)
     hours_saved         = total_catalog_hours - assigned_hours
 
@@ -463,6 +521,10 @@ def generate_pathway(gap_list: list, candidate_name: str, target_role: str) -> d
 
     Fully deterministic — no external API calls.
 
+    Handles domain mismatch gracefully: if no courses match the
+    incoming skills, returns a structured response with
+    domain_mismatch=True instead of an empty or broken pathway.
+
     Args:
         gap_list:       list of gap dicts from teammate's extraction engine.
                         Each dict: skill, have_level, need_level, gap, priority
@@ -479,6 +541,31 @@ def generate_pathway(gap_list: list, candidate_name: str, target_role: str) -> d
     print("Step 2/3: Matching courses from catalog...")
     pathway = match_courses(ordered_gaps, COURSE_CATALOG)
 
+    # ── Domain mismatch guard ────────────────────────────────────
+    # If no courses matched any gap skill, the catalog does not cover
+    # this domain. Return a clear, structured signal instead of
+    # silently returning an empty pathway with wrong hours_saved.
+    if len(pathway) == 0:
+        unmatched = [g["skill"] for g in gap_list]
+        print(f"WARNING: No courses found for skills: {unmatched}")
+        print("         Catalog may not cover this domain.")
+        return {
+            "candidate_name":  candidate_name,
+            "target_role":     target_role,
+            "summary": (
+                f"No matching courses were found in the current catalog for the "
+                f"{target_role} role. The skills identified ({', '.join(unmatched[:5])}"
+                f"{'...' if len(unmatched) > 5 else ''}) are not covered by the "
+                f"active course catalog. Please contact your training administrator "
+                f"to expand the catalog for this domain."
+            ),
+            "hours_saved":     0,
+            "assigned_hours":  0,
+            "domain_mismatch": True,
+            "pathway":         [],
+        }
+    # ─────────────────────────────────────────────────────────────
+
     print("Step 3/3: Generating reasoning and summary...")
     hours_data = compute_hours_saved(pathway, COURSE_CATALOG)
     gap_lookup = {item["skill"]: item for item in gap_list}
@@ -486,12 +573,13 @@ def generate_pathway(gap_list: list, candidate_name: str, target_role: str) -> d
     summary    = generate_summary(candidate_name, target_role, pathway, hours_data)
 
     return {
-        "candidate_name": candidate_name,
-        "target_role":    target_role,
-        "summary":        summary,
-        "hours_saved":    hours_data["hours_saved"],
-        "assigned_hours": hours_data["assigned_hours"],
-        "pathway":        pathway,
+        "candidate_name":  candidate_name,
+        "target_role":     target_role,
+        "summary":         summary,
+        "hours_saved":     hours_data["hours_saved"],
+        "assigned_hours":  hours_data["assigned_hours"],
+        "domain_mismatch": False,
+        "pathway":         pathway,
     }
 
 
