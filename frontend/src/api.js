@@ -1,7 +1,7 @@
 // API abstraction layer — all fetch calls live here. Components never call fetch directly.
 import mockResult from './mockData.js';
 
-const USE_MOCK = true;
+const USE_MOCK = false;
 
 /**
  * Upload resume and job description documents.
@@ -57,7 +57,7 @@ export async function pollStatus(jobId) {
 /**
  * Fetch the full analysis result for a completed job.
  * In mock mode: returns mockData directly.
- * In real mode: GETs /api/result/{jobId}.
+ * In real mode: GETs /api/result/{jobId} — backend returns the raw result dict.
  */
 export async function fetchResult(jobId) {
   if (USE_MOCK) {
@@ -67,8 +67,7 @@ export async function fetchResult(jobId) {
 
   const res = await fetch(`/api/result/${jobId}`);
   if (!res.ok) throw new Error('Failed to fetch result');
-  const data = await res.json();
-  return data.result;
+  return res.json();
 }
 
 /**
