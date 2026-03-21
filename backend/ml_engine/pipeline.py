@@ -80,13 +80,8 @@ def run_pipeline(resume_path: str, jd_path: str, job_store, job_id: str) -> None
         job_store.update_status(job_id, "processing", 40)
 
         gap_analyzer = GapAnalyzer()
-frontend
         gap_json_str = gap_analyzer.analyze(resume_path, jd_path)  # returns JSON string
         gap_data = json.loads(gap_json_str)
-
-        gap_json_str = gap_analyzer.analyze(resume_path, jd_path)
-        gap_list = json.loads(gap_json_str)
- main
 
         # Handle the case where GapAnalyzer returns an error dictionary instead of a list
         if isinstance(gap_data, dict) and gap_data.get("status") == "error":
