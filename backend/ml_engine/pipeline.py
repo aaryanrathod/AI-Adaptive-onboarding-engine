@@ -80,12 +80,26 @@ def run_pipeline(resume_path: str, jd_path: str, job_store, job_id: str) -> None
         job_store.update_status(job_id, "processing", 40)
 
         gap_analyzer = GapAnalyzer()
+frontend
+        gap_json_str = gap_analyzer.analyze(resume_path, jd_path)  # returns JSON string
+        gap_data = json.loads(gap_json_str)
+
         gap_json_str = gap_analyzer.analyze(resume_path, jd_path)
         gap_list = json.loads(gap_json_str)
+ main
 
         # Handle the case where GapAnalyzer returns an error dictionary instead of a list
-        if isinstance(gap_list, dict) and gap_list.get("status") == "error":
-            raise RuntimeError(f"Analysis failed: {gap_list.get('message')}")
+        if isinstance(gap_data, dict) and gap_data.get("status") == "error":
+            raise RuntimeError(f"Analysis failed: {gap_data.get('message')}")
+
+        if isinstance(gap_data, dict) and "gaps" in gap_data:
+            gap_list = gap_data["gaps"]
+            candidate_name = gap_data.get("candidate_name") or "Candidate"
+            target_role = gap_data.get("target_role") or "Target Role"
+        else:
+            gap_list = gap_data if isinstance(gap_data, list) else []
+            candidate_name = "Candidate"
+            target_role = "Target Role"
 
         print(f"[pipeline] Raw gap list ({len(gap_list)} skills):")
         for g in gap_list:
