@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: onboarding_backend
+    env_file:
+      - ./backend/.env
+    volumes:
+      # Mount a tmp directory for PDF uploads
+      - /tmp:/tmp
+    ports:
+      # Expose backend on 8000 for direct API testing
+      # In production traffic goes through nginx, not directly
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: onboarding_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    name: onboarding_network
