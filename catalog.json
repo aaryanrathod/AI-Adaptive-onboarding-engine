@@ -1,0 +1,282 @@
+[
+  {
+    "id": "PY-101",
+    "title": "Python Programming Fundamentals",
+    "skills_covered": ["Python", "Data Structures", "OOP in Python"],
+    "level": "beginner",
+    "duration_hours": 6,
+    "prerequisites": []
+  },
+  {
+    "id": "PY-201",
+    "title": "Intermediate Python and Best Practices",
+    "skills_covered": ["Python", "OOP in Python", "Testing"],
+    "level": "intermediate",
+    "duration_hours": 5,
+    "prerequisites": ["PY-101"]
+  },
+  {
+    "id": "PD-101",
+    "title": "Data Analysis with Pandas",
+    "skills_covered": ["Pandas", "Data Cleaning", "Exploratory Data Analysis"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": ["PY-101"]
+  },
+  {
+    "id": "SK-101",
+    "title": "Machine Learning with Scikit-learn",
+    "skills_covered": ["Scikit-learn", "Model Evaluation"],
+    "level": "beginner",
+    "duration_hours": 8,
+    "prerequisites": ["PY-101"]
+  },
+  {
+    "id": "SK-201",
+    "title": "Advanced Scikit-learn and Pipelines",
+    "skills_covered": ["Scikit-learn", "Model Evaluation"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["SK-101"]
+  },
+  {
+    "id": "DK-101",
+    "title": "Docker for Engineers",
+    "skills_covered": ["Docker"],
+    "level": "beginner",
+    "duration_hours": 4,
+    "prerequisites": []
+  },
+  {
+    "id": "DK-201",
+    "title": "Advanced Docker and Compose",
+    "skills_covered": ["Docker"],
+    "level": "intermediate",
+    "duration_hours": 4,
+    "prerequisites": ["DK-101"]
+  },
+  {
+    "id": "K8-201",
+    "title": "Kubernetes in Practice",
+    "skills_covered": ["Kubernetes"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["DK-101"]
+  },
+  {
+    "id": "K8-301",
+    "title": "Advanced Kubernetes and Helm",
+    "skills_covered": ["Kubernetes"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["K8-201"]
+  },
+  {
+    "id": "CI-201",
+    "title": "CI/CD with GitHub Actions",
+    "skills_covered": ["CI/CD"],
+    "level": "intermediate",
+    "duration_hours": 4,
+    "prerequisites": ["DK-101"]
+  },
+  {
+    "id": "ML-201",
+    "title": "MLflow and Experiment Tracking",
+    "skills_covered": ["MLflow"],
+    "level": "intermediate",
+    "duration_hours": 4,
+    "prerequisites": ["SK-101"]
+  },
+  {
+    "id": "PT-201",
+    "title": "Deep Learning with PyTorch",
+    "skills_covered": ["PyTorch", "Neural Networks"],
+    "level": "intermediate",
+    "duration_hours": 10,
+    "prerequisites": ["SK-101"]
+  },
+  {
+    "id": "PT-301",
+    "title": "Advanced PyTorch and Custom Architectures",
+    "skills_covered": ["PyTorch"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["PT-201"]
+  },
+  {
+    "id": "AWS-201",
+    "title": "AWS SageMaker Essentials",
+    "skills_covered": ["AWS SageMaker", "Cloud Deployment"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["DK-101"]
+  },
+  {
+    "id": "SQL-101",
+    "title": "SQL for Data Analysis",
+    "skills_covered": ["SQL Basics", "Data Querying"],
+    "level": "beginner",
+    "duration_hours": 4,
+    "prerequisites": []
+  },
+  {
+    "id": "SQL-201",
+    "title": "Advanced SQL and Query Optimization",
+    "skills_covered": ["Advanced SQL", "SQL Basics"],
+    "level": "intermediate",
+    "duration_hours": 5,
+    "prerequisites": ["SQL-101"]
+  },
+  {
+    "id": "SP-201",
+    "title": "Apache Spark for Big Data",
+    "skills_covered": ["Apache Spark", "Distributed Computing"],
+    "level": "intermediate",
+    "duration_hours": 8,
+    "prerequisites": ["SQL-101", "PY-101"]
+  },
+  {
+    "id": "CV-301",
+    "title": "Computer Vision with Deep Learning",
+    "skills_covered": ["Computer Vision"],
+    "level": "advanced",
+    "duration_hours": 10,
+    "prerequisites": ["PT-201"]
+  },
+  {
+    "id": "NLP-201",
+    "title": "NLP Fundamentals",
+    "skills_covered": ["NLP Fundamentals", "Text Processing"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["PT-201"]
+  },
+  {
+    "id": "TF-301",
+    "title": "Transformers and Large Language Models",
+    "skills_covered": ["Transformers", "NLP Fundamentals"],
+    "level": "advanced",
+    "duration_hours": 8,
+    "prerequisites": ["NLP-201"]
+  },
+  {
+    "id": "ME-101",
+    "title": "Model Evaluation and Metrics",
+    "skills_covered": ["Model Evaluation"],
+    "level": "beginner",
+    "duration_hours": 3,
+    "prerequisites": ["SK-101"]
+  },
+  {
+    "id": "PM-101",
+    "title": "Project Management Essentials",
+    "skills_covered": ["Project Management", "Agile"],
+    "level": "beginner",
+    "duration_hours": 4,
+    "prerequisites": []
+  },
+  {
+    "id": "CM-101",
+    "title": "Technical Communication",
+    "skills_covered": ["Communication", "Technical Writing", "Stakeholder Management"],
+    "level": "beginner",
+    "duration_hours": 3,
+    "prerequisites": []
+  },
+  {
+    "id": "LD-201",
+    "title": "Leadership for Technical Teams",
+    "skills_covered": ["Leadership", "Stakeholder Management"],
+    "level": "intermediate",
+    "duration_hours": 4,
+    "prerequisites": ["CM-101"]
+  },
+  {
+    "id": "OPS-101",
+    "title": "Operations Management Fundamentals",
+    "skills_covered": ["Operations Management", "Process Improvement"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": []
+  },
+  {
+    "id": "OPS-201",
+    "title": "Supply Chain and Logistics",
+    "skills_covered": ["Supply Chain Management", "Logistics", "Inventory Management"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["OPS-101"]
+  },
+  {
+    "id": "OPS-301",
+    "title": "Lean Six Sigma Fundamentals",
+    "skills_covered": ["Process Improvement", "Quality Management", "Lean"],
+    "level": "intermediate",
+    "duration_hours": 8,
+    "prerequisites": ["OPS-101"]
+  },
+  {
+    "id": "HR-101",
+    "title": "HR Management Essentials",
+    "skills_covered": ["HR Management", "Recruitment", "Employee Relations"],
+    "level": "beginner",
+    "duration_hours": 4,
+    "prerequisites": []
+  },
+  {
+    "id": "HR-201",
+    "title": "Performance Management and Coaching",
+    "skills_covered": ["Performance Management", "Coaching", "Leadership"],
+    "level": "intermediate",
+    "duration_hours": 5,
+    "prerequisites": ["HR-101"]
+  },
+  {
+    "id": "FIN-101",
+    "title": "Financial Analysis Basics",
+    "skills_covered": ["Financial Analysis", "Budgeting", "Excel"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": []
+  },
+  {
+    "id": "FIN-201",
+    "title": "Business Intelligence and Reporting",
+    "skills_covered": ["Business Intelligence", "Data Visualization", "Tableau"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["FIN-101", "SQL-101"]
+  },
+  {
+    "id": "SEC-101",
+    "title": "Cybersecurity Fundamentals",
+    "skills_covered": ["Cybersecurity", "Network Security", "Risk Management"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": []
+  },
+  {
+    "id": "SEC-201",
+    "title": "Cloud Security and Compliance",
+    "skills_covered": ["Cloud Security", "Compliance", "Risk Management"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["SEC-101", "DK-101"]
+  },
+  {
+    "id": "DA-101",
+    "title": "Data Analytics Foundations",
+    "skills_covered": ["Data Analysis", "Statistics", "Excel"],
+    "level": "beginner",
+    "duration_hours": 5,
+    "prerequisites": []
+  },
+  {
+    "id": "DA-201",
+    "title": "Statistical Analysis and Hypothesis Testing",
+    "skills_covered": ["Statistics", "Hypothesis Testing", "Data Analysis"],
+    "level": "intermediate",
+    "duration_hours": 6,
+    "prerequisites": ["DA-101"]
+  }
+]
