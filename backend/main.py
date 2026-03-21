@@ -132,6 +132,43 @@ def get_mock_result():
         ),
         "hours_saved": 42,
         "assigned_hours": 47,
+        "skill_gaps": [
+            {
+                "skill": "PyTorch",
+                "have": "none",
+                "need": "advanced",
+                "gap": "large",
+                "priority": "critical",
+            },
+            {
+                "skill": "MLOps & Model Deployment",
+                "have": "none",
+                "need": "intermediate",
+                "gap": "large",
+                "priority": "critical",
+            },
+            {
+                "skill": "Scikit-learn",
+                "have": "beginner",
+                "need": "advanced",
+                "gap": "medium",
+                "priority": "high",
+            },
+            {
+                "skill": "Deep Learning Theory",
+                "have": "none",
+                "need": "intermediate",
+                "gap": "large",
+                "priority": "high",
+            },
+            {
+                "skill": "Data Versioning (DVC)",
+                "have": "none",
+                "need": "intermediate",
+                "gap": "medium",
+                "priority": "medium",
+            },
+        ],
         "pathway": [
             {
                 "order": 1,
