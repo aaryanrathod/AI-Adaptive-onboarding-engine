@@ -37,7 +37,7 @@ import networkx as nx
 # The engine reloads automatically on next run.
 # ─────────────────────────────────────────────
 
-def _load_skill_graph(path: str = "skill_graph.json") -> nx.DiGraph:
+def _load_skill_graph(path: str = "./skill-graph.json") -> nx.DiGraph:
     """
     Loads the directed skill prerequisite graph from a JSON file.
 

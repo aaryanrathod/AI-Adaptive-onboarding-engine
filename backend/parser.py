@@ -16,7 +16,7 @@ class Parser:
             raise EnvironmentError("Missing GOOGLE_API_KEY environment variable.")
         
         genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel("gemini-1.5-pro")
+        self.model = genai.GenerativeModel("gemini-2.5-flash")
 
     def _validate_json(self, raw_text: str) -> Optional[Dict[str, Any]]:
         if not raw_text:
